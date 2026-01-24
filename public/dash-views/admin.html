@@ -1,0 +1,33 @@
+<div class="room-card" style="max-width: 950px; text-align: left;">
+    <h2 style="color: var(--primary); margin-bottom: 20px;">Shield Admin Console</h2>
+    
+    <div style="background: rgba(255,255,255,0.4); padding: 25px; border-radius: 15px; margin-bottom: 30px; border: 1px solid var(--border);">
+        <h4 style="margin-top:0; color: var(--text-main);">Issue New Invite</h4>
+        <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+            <input type="email" id="invite-email" placeholder="User Email" style="flex: 3; min-width: 250px; margin-bottom: 0;">
+            <select id="invite-role" style="flex: 1; min-width: 120px; margin-bottom: 0;">
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+            </select>
+            <button onclick="admin.genKey()" class="btn-primary" style="flex: 1; min-width: 150px;">Generate</button>
+        </div>
+        <div id="key-result" style="margin-top: 15px; font-weight: bold; color: var(--primary);"></div>
+    </div>
+
+    <h4 style="color: var(--text-main);">Active Collaborators</h4>
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Invite Key</th>
+                    <th>Role</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="user-list"></tbody>
+        </table>
+    </div>
+</div>

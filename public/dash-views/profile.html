@@ -1,0 +1,18 @@
+<div class="room-card" style="text-align: left;">
+    <h2>Update Profile</h2>
+    <p style="font-size: 0.9rem; color: var(--text-muted);">Verify identity with your 12-character Invite Key</p>
+
+    <label>New Username</label>
+    <input type="text" id="update-user" class="room-input" placeholder="Enter new username">
+
+    <label>New Password</label>
+    <input type="password" id="update-pw" class="room-input" 
+           oninput="auth.checkStrength(this.value, 'prof-strength')" 
+           placeholder="Leave blank to keep current">
+    <div class="strength-meter"><div id="prof-strength" class="strength-fill"></div></div>
+
+    <label>Confirm original Invite Key (12 chars)</label>
+    <input type="text" id="confirm-key" class="room-input" style="border-color: var(--primary);" placeholder="VL-XXXXXXXXX">
+
+    <button onclick="auth.updateProfile()" class="btn-primary" style="width: 100%; margin-top: 20px;">Save Changes</button>
+</div>

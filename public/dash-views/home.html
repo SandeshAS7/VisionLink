@@ -1,0 +1,37 @@
+<div class="home-container" style="text-align: center; padding: 50px 20px;">
+    
+    <div class="workspace-card" style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); max-width: 600px; margin: 0 auto;">
+        <h1 style="color: #1e293b; margin-bottom: 10px;">Collaborator Workspace</h1>
+        <p style="color: #64748b; margin-bottom: 30px;">Select a tool to begin working</p>
+
+        <div style="margin-bottom: 25px; text-align: left;">
+            <label style="display:block; color:#475569; margin-bottom:8px; font-weight:500;">Enter a room name to sync tools</label>
+            <input type="text" id="room-name" placeholder="e.g. Marketing-Sync" 
+                   style="width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem;">
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 15px;">
+            <button class="btn-action" onclick="ui.launch('video')">📹 Video Conference</button>
+            <button class="btn-action" onclick="ui.launch('doc')">📄 Shared Document</button>
+	    <button class="btn-action" id="btn-kanban" onclick="ui.launch('kanban')">📋 Task Board</button>            
+            <button class="btn-action" onclick="ui.loadView('projects')">📂 Projects</button>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-action {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+        font-weight: 600;
+        transition: background 0.2s;
+    }
+    .btn-action:hover {
+        background: var(--accent);
+    }
+</style>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="/dash-assets/favicon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionLink | Portal</title>
+    <link rel="stylesheet" href="/dash-css/style.css">
+</head>
+<body>
+
+    <div id="auth-overlay">
+        <div id="login-form" class="auth-card">
+            <img src="/dash-assets/logo.svg" class="auth-logo" alt="VisionLink" style="display:block; margin:0 auto 20px;">
+            <h2 style="color: var(--primary);">Welcome Back</h2>
+            <form onsubmit="auth.login(event)">
+                <input type="email" id="login-email" placeholder="Email Address" required>
+                <input type="password" id="login-pw" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+            <p style="margin-top:20px; font-size: 0.9rem;">
+                New user? <a onclick="ui.toggleAuth()" style="color:var(--primary); font-weight:600; cursor:pointer;">Register with Key</a>
+            </p>
+        </div>
+
+        <div id="register-form" class="auth-card" style="display:none;">
+            <h2 style="color: var(--accent);">Create Account</h2>
+            <input type="text" id="reg-user" placeholder="Full Name">
+            <input type="email" id="reg-email" placeholder="Email Address">
+            <input type="text" id="reg-key" placeholder="Invite Key (12 Characters)">
+            <input type="password" id="reg-pw" placeholder="Password" oninput="auth.checkStrength(this.value, 'reg-strength')">
+            <div class="strength-meter"><div id="reg-strength" class="strength-fill"></div></div>
+            <button onclick="auth.register()" style="background:var(--accent);">Register Account</button>
+            <p style="margin-top:20px; font-size: 0.9rem;">
+                <a onclick="ui.toggleAuth()" style="color:var(--primary); cursor:pointer;">Back to Login</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="app-shell" style="display:none;">
+        <div id="sidebar" class="sidebar">
+            <h3 style="color: var(--primary); margin-left:20px; margin-bottom: 20px; margin-top: 20px;">Navigation</h3>
+            <div class="nav-item" onclick="ui.loadView('home')">🏠 Dashboard</div>
+            <div class="nav-item" onclick="ui.loadView('projects')">📂 Projects</div>
+            <div class="nav-item" onclick="ui.loadView('profile')">👤 Edit Profile</div>
+            <div id="admin-link" class="nav-item" style="display:none;" onclick="ui.loadView('admin')">🛡️ Admin Panel</div>
+            <div class="nav-item" onclick="ui.loadView('about')">ℹ️ About Project</div>
+        </div>
+
+        <nav class="top-bar" style="display: flex; align-items: center; justify-content: space-between;">
+            <div style="display: flex; align-items: center;">
+                <div id="sidebar-toggle" onclick="ui.toggleSidebar()" style="font-size:1.5rem; cursor:pointer; margin-right: 15px;">☰</div>
+                <img src="/dash-assets/logo.svg" alt="VisionLink" style="height: 35px;">
+            </div>
+            
+            <div class="user-info">
+                <span id="nav-username" style="font-weight:600; margin-right:15px;"></span>
+                <button onclick="auth.logout()" style="background:var(--primary); width:auto; padding:8px 15px;">Logout</button>
+            </div>
+        </nav>
+
+        <main id="view-container" class="main-content"></main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/dash-js/auth.js"></script>
+    <script src="/dash-js/dashboard.js"></script>
+    <script src="/dash-js/kanban.js"></script>
+    <script src="/dash-js/projects.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<div class="kanban-container">
+    
+    <div class="kb-header-bar">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <button onclick="kanban.exit()" class="btn-back">← Back</button>
+            <div>
+                <h2 id="kb-room-title" style="margin: 0; color: #1e293b; font-size: 1.2rem;">Task Board</h2>
+                <div style="font-size: 0.8rem; color: #64748b;">Live Sync Active</div>
+            </div>
+        </div>
+        <button class="btn-add-primary" onclick="kanban.createTask()">+ New Task</button>
+    </div>
+
+    <div class="kb-board-area">
+        <div class="kb-scroll-wrapper">
+            
+            <div class="kb-col">
+                <div class="kb-col-header" style="border-top: 4px solid #ef4444;">
+                    To Do <span id="count-todo" class="count-badge">0</span>
+                </div>
+                <div id="col-todo" class="kb-list" ondrop="kanban.drop(event, 'todo')" ondragover="kanban.allowDrop(event)"></div>
+            </div>
+
+            <div class="kb-col">
+                <div class="kb-col-header" style="border-top: 4px solid #f59e0b;">
+                    In Progress <span id="count-inprogress" class="count-badge">0</span>
+                </div>
+                <div id="col-inprogress" class="kb-list" ondrop="kanban.drop(event, 'inprogress')" ondragover="kanban.allowDrop(event)"></div>
+            </div>
+
+            <div class="kb-col">
+                <div class="kb-col-header" style="border-top: 4px solid #10b981;">
+                    Done <span id="count-done" class="count-badge">0</span>
+                </div>
+                <div id="col-done" class="kb-list" ondrop="kanban.drop(event, 'done')" ondragover="kanban.allowDrop(event)"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    /* 1. LAYOUT FIX: Fill screen but stay UNDER the main header */
+    .kanban-container {
+        position: relative;
+        width: 100%;
+        height: 85vh; /* Fills 85% of screen height */
+        display: flex; flex-direction: column;
+        background: #f1f5f9;
+        overflow: hidden; /* Prevents double scrollbars */
+    }
+
+    /* 2. HEADER STYLES */
+    .kb-header-bar {
+        background: white; padding: 15px 25px;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex; justify-content: space-between; align-items: center;
+        flex-shrink: 0;
+    }
+
+    .btn-back {
+        background: white; border: 1px solid #cbd5e1; padding: 6px 12px;
+        border-radius: 6px; cursor: pointer; color: #475569; font-weight: 500;
+    }
+    .btn-back:hover { background: #f8fafc; border-color: #94a3b8; }
+
+    .btn-add-primary {
+        background: var(--primary); color: white; border: none; padding: 8px 16px;
+        border-radius: 6px; font-weight: 600; cursor: pointer;
+    }
+    .btn-add-primary:hover { filter: brightness(1.1); }
+
+    /* 3. BOARD STYLES */
+    .kb-board-area {
+        flex: 1; /* Fills remaining height */
+        padding: 25px;
+        overflow-x: auto;
+    }
+    
+    .kb-scroll-wrapper {
+        display: flex; gap: 25px; height: 100%; min-width: 900px;
+        align-items: flex-start;
+    }
+
+    /* 4. COLUMN STYLES */
+    .kb-col {
+        flex: 1;
+        background: #e2e8f0;
+        border-radius: 8px;
+        display: flex; flex-direction: column;
+        min-width: 300px; max-width: 350px;
+        height: 100%; /* Column takes full height */
+        max-height: 100%;
+    }
+
+    .kb-col-header {
+        padding: 15px; font-weight: 700; background: white;
+        border-radius: 8px 8px 0 0;
+        display: flex; justify-content: space-between; align-items: center;
+        flex-shrink: 0;
+    }
+
+    /* 5. DRAG & DROP FIX: Expand the drop zone */
+    .kb-list {
+        padding: 15px;
+        overflow-y: auto;
+        flex-grow: 1; /* Force expand to fill column */
+        display: flex; flex-direction: column; gap: 10px;
+        min-height: 100px;
+    }
+
+    /* CARD STYLES */
+    .kb-card {
+        background: white; padding: 15px; border-radius: 6px;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05); cursor: grab;
+        border-left: 3px solid transparent; position: relative;
+    }
+    .kb-card:hover { transform: translateY(-2px); border-left-color: var(--primary); box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    .kb-card:active { cursor: grabbing; }
+
+    .count-badge { background: #f1f5f9; padding: 2px 8px; border-radius: 10px; font-size: 0.8rem; }
+    
+    .btn-del-task {
+        position: absolute; top: 10px; right: 10px; background: none; border: none;
+        color: #cbd5e1; cursor: pointer; font-size: 1.2rem; line-height: 1; display: none;
+    }
+    .kb-card:hover .btn-del-task { display: block; }
+    .btn-del-task:hover { color: #ef4444; }
+</style>

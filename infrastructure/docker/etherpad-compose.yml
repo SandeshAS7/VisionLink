@@ -1,0 +1,13 @@
+version: "3.8"
+services:
+  etherpad:
+    image: etherpad/etherpad:latest
+    container_name: etherpad
+    ports:
+      - "127.0.0.1:9001:9001"
+    environment:
+      - NODE_ENV=production
+      - TRUST_PROXY=true
+      # This prevents the "meeting loop" by defining the path
+      - ETHERPAD_RELATIVE_PATH=/etherpad/
+    restart: unless-stopped

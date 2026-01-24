@@ -1,0 +1,4 @@
+node_modules/
+.env
+visionlink.db
+.DS_Store
