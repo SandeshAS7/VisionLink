@@ -137,7 +137,7 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 ---
 
-**Developed by Dhanush Gowda S (Leader)**
-**Sandesh A S**
-**Dayasagar**
+**Developed by Dhanush Gowda S (Leader),**
+**Sandesh A S,**
+**Dayasagar,**
 **Aryan V Nair**
